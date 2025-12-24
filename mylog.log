@@ -1,0 +1,71 @@
+ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 36187
+ps 	 3 	 RUNNING 	 	 3 	 2 	 16384 	 16384
+$ ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 45020
+ps 	 4 	 RUNNING 	 	 4 	 2 	 16384 	 3391
+$ 
+pouch start c1
+$ Pouch: c1 starting
+$ ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 73637
+ps 	 9 	 RUNNING 	 	 9 	 2 	 16384 	 13999
+pouch 	 7 	 SLEEPING 	 	 7 	 1 	 28672 	 17816
+sh 	 1 	 SLEEPING 	 	 8 	 7 	 24576 	 15914
+$ 
+pouch connect c1
+$ 
+tty0 connected
+ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 88979
+ps 	 2 	 RUNNING 	 	 12 	 1 	 16384 	 0
+pouch 	 7 	 SLEEPING 	 	 7 	 1 	 28672 	 17816
+sh 	 1 	 SLEEPING 	 	 8 	 7 	 57344 	 20673
+$ ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 88979
+ps 	 3 	 RUNNING 	 	 13 	 1 	 16384 	 14513
+pouch 	 7 	 SLEEPING 	 	 7 	 1 	 28672 	 17816
+sh 	 1 	 SLEEPING 	 	 8 	 7 	 57344 	 29145
+$ ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 88979
+ps 	 4 	 RUNNING 	 	 14 	 1 	 16384 	 1083
+pouch 	 7 	 SLEEPING 	 	 7 	 1 	 28672 	 17816
+sh 	 1 	 SLEEPING 	 	 8 	 7 	 57344 	 39133
+$ 
+pouch disconnect
+$ Console connected
+ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 101484
+ps 	 17 	 RUNNING 	 	 17 	 2 	 16384 	 19387
+pouch 	 7 	 SLEEPING 	 	 7 	 1 	 28672 	 17816
+sh 	 1 	 SLEEPING 	 	 8 	 7 	 57344 	 52506
+$ ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 21864
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 121837
+ps 	 18 	 RUNNING 	 	 18 	 2 	 16384 	 12341
+pouch 	 7 	 SLEEPING 	 	 7 	 1 	 28672 	 17816
+sh 	 1 	 SLEEPING 	 	 8 	 7 	 57344 	 52506
+$ 
+pouch destroy c1
+$ Pouch: c1 destrozombie!
+yed
+$ ps
+name 	 pid 	 state 	 	 extpid 	 ppid 	 size 	 cputime 
+init 	 1 	 SLEEPING 	 	 1 	 0 	 16384 	 34028
+sh 	 2 	 SLEEPING 	 	 2 	 1 	 57344 	 152068
+ps 	 21 	 RUNNING 	 	 21 	 2 	 16384 	 4350
